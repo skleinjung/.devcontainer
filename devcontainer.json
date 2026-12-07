@@ -1,6 +1,6 @@
 {
   "containerEnv": {
-    "NODE_OPTIONS": "--experimental-transform-types --no-warnings=ExperimentalWarning",
+    "NODE_OPTIONS": "--no-warnings=ExperimentalWarning",
     "PW_CHROMIUM_SANDBOX": "0",
     "VSCODE_AGENT_FOLDER": "/vscode",
     // the workspace image sets AWS_SHARED_CREDENTIALS_FILE=/creds/aws/credentials, so the

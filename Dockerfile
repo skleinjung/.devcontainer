@@ -18,6 +18,14 @@ RUN curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION
   && tar xzf /tmp/pandoc.tar.gz --strip-components 1 -C /usr/local/ \
   && rm /tmp/pandoc.tar.gz
 
+# lastpass-cli — secret-fetching tooling (fetch-secret / lpass) for the workspace. Build-time
+# install as root: the container runs with no sudo and no-new-privileges, so nothing may
+# apt-install at runtime.
+RUN apt-get update \
+  && apt-get --no-install-recommends -yqq install lastpass-cli \
+  && apt-get clean \
+  && rm -rf /var/lib/apt/lists/*
+
 # Docker CLI — client only, no daemon. This workspace runs its Docker workloads against an
 # external agent-domain engine over SSH (DOCKER_HOST, set in devcontainer.json), so it needs
 # the client (plus the Buildx and Compose plugins — both client-side) but not dockerd or a host
@@ -66,6 +74,13 @@ RUN getent passwd \
 # edited COPY layers below, so a script change doesn't re-run this network install.
 USER ${USERNAME}
 RUN curl -fsSL https://claude.ai/install.sh | bash
+
+# Node.js 26 beside the image's default Node.js 24, in the image's nvm dir (owned by uid 1000).
+ARG NODE_26_VERSION=26.13.1
+RUN . /usr/local/share/nvm/nvm.sh \
+  && nvm install --no-progress "${NODE_26_VERSION}" \
+  && nvm alias default 24 \
+  && nvm cache clear
 USER root
 
 # ── Our files (edited more often; kept late so changes don't bust the cache above) ───────

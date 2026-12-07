@@ -5,11 +5,8 @@ services:
         USERNAME: '${USER}'
       context: .
       dockerfile: Dockerfile
-    deploy:
-      resources:
-        limits:
-          cpus: '6'
-          memory: 6g
+    cpus: '20'
+    mem_limit: 28g
     # reap-vscode-sockets: reaps VS Code's CLI/git IPC sockets, then runs
     # `command`. Requires devcontainer.json overrideCommand:false so VS Code keeps it.
     entrypoint: ['/usr/local/bin/reap-vscode-sockets']
@@ -20,6 +17,8 @@ services:
     extra_hosts:
       - 'host.docker.internal:host-gateway'
       - 'workspace:127.0.0.1'
+    environment:
+      CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS: 10
     hostname: workspace
     shm_size: 1g
     # Untrusted-code hardening: drop all Linux capabilities and block setuid escalation

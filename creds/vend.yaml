@@ -24,7 +24,7 @@ providers:
     grants:
       - name: twin-digital
         installation_id: "139694269"
-        repos: [aws, opus]
+        repos: [aws, opus, plan-opus]
       - name: skleinjung
         installation_id: "139866498"
       - name: pegasuspad
