@@ -15,6 +15,7 @@
     // the workspace image scrubs SSH_AUTH_SOCK from interactive shells by default; opt out — we use the
     // forwarded FIDO/YubiKey agent (hardware-touch-gated) for SSH-remote git.
     "SCRUB_SSH_AUTH_SOCK_ENABLED": "false",
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "14",
     // Make Claude Code fetch the plugin marketplace over HTTPS instead of git@github.com
     // (ssh), so it rides the App-token auth instead of prompting a hardware touch on startup.
     "CLAUDE_CODE_PLUGIN_PREFER_HTTPS": "1",

@@ -17,8 +17,6 @@ services:
     extra_hosts:
       - 'host.docker.internal:host-gateway'
       - 'workspace:127.0.0.1'
-    environment:
-      CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS: 10
     hostname: workspace
     shm_size: 1g
     # Untrusted-code hardening: drop all Linux capabilities and block setuid escalation
